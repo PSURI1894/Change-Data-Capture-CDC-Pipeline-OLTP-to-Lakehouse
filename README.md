@@ -1,3 +1,3 @@
-# Change Data Capture (CDC) Pipeline: OLTP to Lakehouse
+# CDC OLTP to Lakehouse Pipeline
 
-Active developer portfolio piece.
+Designed for near real-time ingestion.
