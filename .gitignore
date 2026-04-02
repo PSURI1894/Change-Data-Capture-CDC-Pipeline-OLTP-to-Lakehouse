@@ -34,3 +34,4 @@ webserver_config.py
 *.log
 docker/volumes/
  # clean code
+# assert tests
