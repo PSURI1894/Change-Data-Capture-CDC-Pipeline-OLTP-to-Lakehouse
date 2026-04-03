@@ -46,4 +46,4 @@ INSERT INTO orders (order_id, customer_id, order_status, total_amount, shipping_
 ('ord_1001', 'cust_001', 'PENDING', 250.00, '123 Data Engineering Way, NY'),
 ('ord_1002', 'cust_002', 'SHIPPED', 1250.50, '456 Streaming Lane, CA');
 
--- optimized indexes
+-- optimized indexes # clean code
