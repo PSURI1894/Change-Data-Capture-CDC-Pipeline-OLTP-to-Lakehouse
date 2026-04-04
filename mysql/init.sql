@@ -14,3 +14,5 @@ INSERT INTO product_inventory (sku, product_name, category, stock_quantity, ware
 ('prod_laptop_pro', 'MacBook Pro 16 Inch', 'Electronics', 45, 'WH-EAST'),
 ('prod_tshirt_black', 'Classic Black T-Shirt', 'Apparel', 600, 'WH-WEST'),
 ('prod_coffee_maker', 'Espresso Automatica', 'Home Goods', 85, 'WH-CENTRAL');
+
+-- comments
