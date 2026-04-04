@@ -48,3 +48,4 @@ INSERT INTO orders (order_id, customer_id, order_status, total_amount, shipping_
 
 -- optimized indexes # clean code
 # assert tests
+# inline docs
