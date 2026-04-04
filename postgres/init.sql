@@ -50,3 +50,4 @@ INSERT INTO orders (order_id, customer_id, order_status, total_amount, shipping_
 # assert tests
 # inline docs
 # style imports
+# clean logging
