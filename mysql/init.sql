@@ -19,3 +19,4 @@ INSERT INTO product_inventory (sku, product_name, category, stock_quantity, ware
 # assert tests
 # inline docs
 # style imports
+# clean logging
