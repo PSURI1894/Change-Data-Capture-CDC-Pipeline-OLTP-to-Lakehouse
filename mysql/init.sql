@@ -16,3 +16,4 @@ INSERT INTO product_inventory (sku, product_name, category, stock_quantity, ware
 ('prod_coffee_maker', 'Espresso Automatica', 'Home Goods', 85, 'WH-CENTRAL');
 
 -- comments # clean code
+# assert tests
