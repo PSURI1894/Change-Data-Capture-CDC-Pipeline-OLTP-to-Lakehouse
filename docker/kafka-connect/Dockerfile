@@ -9,3 +9,4 @@ RUN confluent-hub install --no-prompt debezium/debezium-connector-postgresql:2.5
 # assert tests
 # inline docs
 # style imports
+# clean logging
