@@ -7,3 +7,4 @@ RUN confluent-hub install --no-prompt debezium/debezium-connector-postgresql:2.5
 
 # Confluent Avro added # clean code
 # assert tests
+# inline docs
