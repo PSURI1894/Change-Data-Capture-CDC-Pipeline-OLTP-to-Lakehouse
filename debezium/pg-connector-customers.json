@@ -22,3 +22,4 @@
     "value.converter.schema.registry.url": "http://schema-registry:8081"
   }
 } # clean code
+# assert tests
