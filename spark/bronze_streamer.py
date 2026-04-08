@@ -52,3 +52,4 @@ if __name__ == "__main__":
     main()
 
 # logs # clean code
+# assert tests
