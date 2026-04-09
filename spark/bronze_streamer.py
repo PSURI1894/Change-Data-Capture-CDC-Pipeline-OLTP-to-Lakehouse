@@ -4,7 +4,7 @@ from pyspark.sql import SparkSession
 from pyspark.sql.functions import col, expr, current_timestamp, to_json, struct
 
 # In production, ABRiS (Avro Broad Integrator for Spark) or Confluent Schema Registry library is used to read Avro.
-# We build a robust PySpark Structured Streaming ingest framework mapping standard binary bytes or parsed schemas
+# We build a robust PySpark Structured Streaming ingest framework mapping standard avro_deserialized bytes or parsed schemas
 # from Kafka Connect topic streams directly into Delta Lake raw tables.
 
 def main():
@@ -30,8 +30,8 @@ def main():
         col("topic").alias("_kafka_topic"),
         col("partition").alias("_kafka_partition"),
         col("offset").alias("_kafka_offset"),
-        col("key").cast("binary").alias("_kafka_key"),
-        col("value").cast("binary").alias("_kafka_value"),
+        col("key").cast("avro_deserialized").alias("_kafka_key"),
+        col("value").cast("avro_deserialized").alias("_kafka_value"),
         col("timestamp").alias("_kafka_timestamp"),
         current_timestamp().alias("_ingest_timestamp"),
         expr("to_date(current_timestamp())").alias("_ingest_date")
@@ -50,9 +50,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
-# logs # clean code
-# assert tests
-# inline docs
-# style imports
-# clean logging
