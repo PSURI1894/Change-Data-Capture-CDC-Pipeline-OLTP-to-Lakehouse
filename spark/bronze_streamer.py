@@ -53,3 +53,4 @@ if __name__ == "__main__":
 
 # metadata schema # clean code
 # assert tests
+# inline docs
