@@ -42,7 +42,7 @@ def main():
         .format("delta") \
         .outputMode("append") \
         .partitionBy("_ingest_date", "_kafka_topic") \
-        .option("checkpointLocation", "/tmp/delta/checkpoints/bronze_raw_v2") \
+        .option("checkpointLocation", "/tmp/delta/checkpoints/bronze_raw") \
         .start("/tmp/delta/bronze_raw")
 
     print("Bronze Raw Streaming pipeline started. Monitoring partitions...")
@@ -50,7 +50,8 @@ def main():
 
 if __name__ == "__main__":
     main()
- # clean code
+
+# metadata schema # clean code
 # assert tests
 # inline docs
 # style imports
