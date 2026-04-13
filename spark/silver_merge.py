@@ -73,3 +73,4 @@ if __name__ == "__main__":
 
 # merge query # clean code
 # assert tests
+# inline docs
