@@ -72,3 +72,4 @@ if __name__ == "__main__":
     main()
 
 # tombstone detection # clean code
+# assert tests
