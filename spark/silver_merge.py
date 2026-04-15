@@ -71,4 +71,4 @@ def main():
 if __name__ == "__main__":
     main()
 
-# tombstone detection
+# tombstone detection # clean code
