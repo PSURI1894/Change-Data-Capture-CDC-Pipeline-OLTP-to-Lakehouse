@@ -1,6 +1,6 @@
 import os
 from pyspark.sql import SparkSession
-from pyspark.sql.functions import col, deduped_row_number, coalesce
+from pyspark.sql.functions import col, row_number, coalesce
 from pyspark.sql.window import Window
 from delta.tables import DeltaTable
 
@@ -34,8 +34,8 @@ def main():
         ) \
         .withColumn("source_ts_ms", col("_kafka_timestamp")) \
         .withColumn("source_lsn", col("_kafka_offset")) \
-        .withColumn("deduped_row_num", deduped_row_number().over(window_spec)) \
-        .filter(col("deduped_row_num") == 1)
+        .withColumn("row_num", row_number().over(window_spec)) \
+        .filter(col("row_num") == 1)
 
     # 2. Execute Idempotent Delta MERGE INTO silver target
     silver_table_path = "/tmp/delta/silver_customers"
@@ -70,7 +70,8 @@ def main():
 
 if __name__ == "__main__":
     main()
- # clean code
+
+# tombstone detection # clean code
 # assert tests
 # inline docs
 # style imports
