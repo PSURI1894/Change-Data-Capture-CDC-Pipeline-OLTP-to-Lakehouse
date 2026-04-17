@@ -22,13 +22,13 @@ def main():
     
     # Simulating parsed events for customers
     # Raw structure contains before, after, op, source_ts_ms, source_lsn
-    window_spec = Window.partitionBy("customer_id, _ingest_date").orderBy(col("source_ts_ms").desc(), col("source_lsn").desc())
+    window_spec = Window.partitionBy("customer_id").orderBy(col("source_ts_ms").desc(), col("source_lsn").desc())
 
     # Deduplicate micro-batch payload to select the absolute latest row per PK
     deduped_updates = bronze_raw \
         .filter(col("_kafka_topic") == "cdc_postgres.public.customers") \
         .selectExpr(
-            "CAST(_kafka_key AS STRING) as customer_id, _ingest_date",
+            "CAST(_kafka_key AS STRING) as customer_id",
             "CAST(_kafka_value AS STRING) as json_payload"
             # Actually deserialized fields here
         ) \
@@ -42,7 +42,7 @@ def main():
     
     if not DeltaTable.isDeltaTable(spark, silver_table_path):
         print("Creating Silver customers table...")
-        deduped_updates.select("customer_id, _ingest_date", "json_payload", "source_ts_ms") \
+        deduped_updates.select("customer_id", "json_payload", "source_ts_ms") \
             .write.format("delta").save(silver_table_path)
     else:
         silver_table = DeltaTable.forPath(spark, silver_table_path)
@@ -51,14 +51,14 @@ def main():
         silver_table.alias("target") \
             .merge(
                 deduped_updates.alias("source"),
-                "target.customer_id, _ingest_date = source.customer_id, _ingest_date"
+                "target.customer_id = source.customer_id"
             ) \
             .whenMatchedUpdate(set={
                 "json_payload": "source.json_payload",
                 "source_ts_ms": "source.source_ts_ms"
             }) \
             .whenNotMatchedInsert(values={
-                "customer_id, _ingest_date": "source.customer_id, _ingest_date",
+                "customer_id": "source.customer_id",
                 "json_payload": "source.json_payload",
                 "source_ts_ms": "source.source_ts_ms"
             }) \
@@ -66,12 +66,7 @@ def main():
         
         print("Silver table merged successfully. Optimizing partitions...")
         # Delta Z-ORDER optimization to fast-track join key searches
-        spark.sql(f"OPTIMIZE delta.`{silver_table_path}` Z-ORDER BY (customer_id, _ingest_date)")
+        spark.sql(f"OPTIMIZE delta.`{silver_table_path}` Z-ORDER BY (customer_id, source_ts_ms)")
 
 if __name__ == "__main__":
     main()
- # clean code
-# assert tests
-# inline docs
-# style imports
-# clean logging # clean code
