@@ -32,3 +32,4 @@ if __name__ == "__main__":
     main()
  # clean code
 # assert tests
+# inline docs
