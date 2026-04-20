@@ -52,3 +52,4 @@ if __name__ == "__main__":
     main()
 
 # DLQ support # clean code
+# assert tests
