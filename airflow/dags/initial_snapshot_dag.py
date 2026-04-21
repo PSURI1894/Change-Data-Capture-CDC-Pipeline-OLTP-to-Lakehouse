@@ -42,3 +42,4 @@ with DAG(
 
     capture_lsn >> run_snapshot
  # clean code
+# assert tests
