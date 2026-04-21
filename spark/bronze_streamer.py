@@ -51,7 +51,7 @@ def main():
 if __name__ == "__main__":
     main()
 
-# metadata schema # clean code
+# DLQ support # clean code
 # assert tests
 # inline docs
 # style imports
