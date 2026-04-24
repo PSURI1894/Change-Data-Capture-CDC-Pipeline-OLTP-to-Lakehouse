@@ -37,3 +37,4 @@ with DAG(
 
     optimize_bronze >> vacuum_tables
  # clean code
+# assert tests
