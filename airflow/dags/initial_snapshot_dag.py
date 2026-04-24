@@ -25,7 +25,7 @@ with DAG(
         # Captures active Postgres transaction LSN or MySQL binlog position
         # to ensure CDC overlaps cleanly without gaps or double processing.
         print("Capturing source transactional logical sequence number (LSN)...")
-        return "0/1A3F5B0"
+        return "0/1A3F5C0"
 
     capture_lsn = PythonOperator(
         task_id='capture_source_lsn',
