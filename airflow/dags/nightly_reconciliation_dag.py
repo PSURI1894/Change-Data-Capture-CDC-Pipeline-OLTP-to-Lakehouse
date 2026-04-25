@@ -29,3 +29,4 @@ with DAG(
         python_callable=verify_checksums
     )
  # clean code
+# assert tests
