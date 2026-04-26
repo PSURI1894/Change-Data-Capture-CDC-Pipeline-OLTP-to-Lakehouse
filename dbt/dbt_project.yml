@@ -26,3 +26,4 @@ models:
       materialized: table
  # clean code
 # assert tests
+# inline docs
