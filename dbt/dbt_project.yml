@@ -24,3 +24,4 @@ models:
       unique_key: 'customer_id'
     gold:
       materialized: table
+ # clean code
