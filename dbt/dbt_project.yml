@@ -25,3 +25,4 @@ models:
     gold:
       materialized: table
  # clean code
+# assert tests
