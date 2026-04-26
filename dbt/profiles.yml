@@ -1,0 +1,11 @@
+cdc_lakehouse_profile:
+  target: dev
+  outputs:
+    dev:
+      type: spark
+      method: session
+      schema: analytics
+      host: localhost
+      port: 10001
+      server_side_parameters:
+        spark.sql.extensions: io.delta.sql.DeltaSparkSessionExtension
