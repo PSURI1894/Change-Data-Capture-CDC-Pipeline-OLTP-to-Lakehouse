@@ -1,0 +1,8 @@
+version: 2
+sources:
+  - name: silver_layer
+    database: ecom_db
+    schema: public
+    tables:
+      - name: customers
+      - name: orders
