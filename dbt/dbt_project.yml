@@ -1,0 +1,31 @@
+name: 'cdc_lakehouse'
+version: '1.0.0'
+config-version: 2
+
+profile: 'cdc_lakehouse_profile'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  cdc_lakehouse:
+    staging:
+      materialized: view
+    silver:
+      materialized: incremental
+      unique_key: 'customer_id'
+    gold:
+      materialized: table
+ # clean code
+# assert tests
+# inline docs
+# style imports
+# clean logging
