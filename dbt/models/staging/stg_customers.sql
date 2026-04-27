@@ -7,3 +7,4 @@ select
     source_ts_ms,
     current_timestamp() as dbt_loaded_at
 from source
+ # clean code
