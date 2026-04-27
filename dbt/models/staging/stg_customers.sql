@@ -8,3 +8,4 @@ select
     current_timestamp() as dbt_loaded_at
 from source
  # clean code
+# assert tests
