@@ -12,3 +12,4 @@ select
     -- Simulates parsed payload schemas here
     dbt_loaded_at
 from staging
+ # clean code
