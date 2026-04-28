@@ -13,3 +13,4 @@ select
     dbt_loaded_at
 from staging
  # clean code
+# assert tests
