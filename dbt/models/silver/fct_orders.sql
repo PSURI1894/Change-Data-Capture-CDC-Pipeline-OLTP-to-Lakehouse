@@ -12,3 +12,4 @@ select
     total_amount,
     current_timestamp() as gold_created_at
 from {{ source('silver_layer', 'orders') }}
+ # clean code
