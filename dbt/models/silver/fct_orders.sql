@@ -13,3 +13,4 @@ select
     current_timestamp() as gold_created_at
 from {{ source('silver_layer', 'orders') }}
  # clean code
+# assert tests
