@@ -1,1 +1,1 @@
-select * from {{ ref('fct_orders') }}
+select * from {{ ref('fct_orders') }} # clean code
