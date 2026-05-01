@@ -14,3 +14,4 @@ select
 from staging
  # clean code
 # assert tests
+# inline docs
