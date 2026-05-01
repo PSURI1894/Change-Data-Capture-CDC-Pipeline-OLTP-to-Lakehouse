@@ -1,6 +1,6 @@
 {{
     config(
-        materialized='incremental',
+        materialized='incremental', incremental_strategy='merge',
         unique_key='customer_id'
     )
 }}
@@ -12,8 +12,3 @@ select
     -- Simulates parsed payload schemas here
     dbt_loaded_at
 from staging
- # clean code
-# assert tests
-# inline docs
-# style imports
-# clean logging # clean code
