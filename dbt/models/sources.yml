@@ -7,4 +7,4 @@ sources:
       - name: customers
       - name: orders
 
-# constraint checks
+# constraint checks # clean code
