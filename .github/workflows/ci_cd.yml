@@ -26,3 +26,4 @@ jobs:
       run: |
         pytest tests/
  # clean code
+# assert tests
