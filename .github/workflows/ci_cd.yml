@@ -27,3 +27,4 @@ jobs:
         pytest tests/
  # clean code
 # assert tests
+# inline docs
