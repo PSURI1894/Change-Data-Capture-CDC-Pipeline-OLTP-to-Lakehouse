@@ -27,3 +27,4 @@ jobs:
         pytest tests/
 
 # schema check hooks # clean code
+# assert tests
