@@ -25,7 +25,8 @@ jobs:
     - name: Run Pytest Suite
       run: |
         pytest tests/
- # clean code
+
+# schema check hooks # clean code
 # assert tests
 # inline docs
 # style imports
