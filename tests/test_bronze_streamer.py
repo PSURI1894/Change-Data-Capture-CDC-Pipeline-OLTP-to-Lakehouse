@@ -19,3 +19,4 @@ def test_pyspark_setup(spark_session):
 # assert tests
 # inline docs
 # style imports
+# clean logging
