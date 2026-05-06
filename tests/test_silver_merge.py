@@ -16,3 +16,4 @@ def test_silver_merge_logic(spark_session):
     df = spark_session.createDataFrame([("val1",), ("val2",)], schema)
     assert df.count() == 2
  # clean code
+# assert tests
