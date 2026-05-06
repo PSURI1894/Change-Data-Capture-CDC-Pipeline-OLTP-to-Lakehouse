@@ -19,4 +19,4 @@ def test_silver_merge_logic(spark_session):
 # assert tests
 # inline docs
 # style imports
-# clean logging
+# clean logging # clean code
