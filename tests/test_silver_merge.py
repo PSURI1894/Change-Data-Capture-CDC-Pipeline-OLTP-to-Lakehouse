@@ -15,3 +15,4 @@ def test_silver_merge_logic(spark_session):
     schema = StructType([StructField("test_col", StringType(), True)])
     df = spark_session.createDataFrame([("val1",), ("val2",)], schema)
     assert df.count() == 2
+ # clean code
