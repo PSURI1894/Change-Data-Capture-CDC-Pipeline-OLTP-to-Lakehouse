@@ -12,3 +12,4 @@ scrape_configs:
 # assert tests
 # inline docs
 # style imports
+# clean logging
