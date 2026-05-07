@@ -10,3 +10,4 @@ scrape_configs:
       - targets: ['spark-master:8080']
  # clean code
 # assert tests
+# inline docs
