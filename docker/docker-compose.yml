@@ -25,7 +25,7 @@ services:
       CLUSTER_ID: 'MkU3OEVBNTcwNTJENDM2Qk'
     healthcheck:
       test: ["CMD-SHELL", "kafka-topics.sh --bootstrap-server localhost:9092 --list"]
-      interval: 5s
+      interval: 10s
       timeout: 5s
       retries: 5
 
@@ -43,7 +43,7 @@ services:
       SCHEMA_REGISTRY_LISTENERS: 'http://0.0.0.0:8081'
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8081/subjects"]
-      interval: 5s
+      interval: 10s
       timeout: 5s
       retries: 5
 
@@ -57,12 +57,12 @@ services:
       POSTGRES_DB: ecom_db
       POSTGRES_USER: app_user
       POSTGRES_PASSWORD: secret_password
-    command: ["postgres", "-c", "wal_level=logical", "-c", "max_replication_slots=4", "-c", "max_wal_senders=4"]
+    command: ["postgres", "-c", "wal_level=logical", "-c", "max_replication_slots=8", "-c", "max_wal_senders=4"]
     volumes:
       - ../postgres/init.sql:/docker-entrypoint-initdb.d/init.sql
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U app_user -d ecom_db"]
-      interval: 5s
+      interval: 10s
       timeout: 5s
       retries: 5
 
@@ -88,7 +88,7 @@ services:
       - ../mysql/init.sql:/docker-entrypoint-initdb.d/init.sql
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "inventory_user", "-pinventory_password"]
-      interval: 5s
+      interval: 10s
       timeout: 5s
       retries: 5
 
@@ -124,7 +124,7 @@ services:
       CONNECT_PLUGIN_PATH: "/usr/share/java,/usr/share/confluent-hub-components"
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8083/connectors"]
-      interval: 5s
+      interval: 10s
       timeout: 5s
       retries: 5
 
@@ -141,11 +141,6 @@ services:
     command: server /data --console-address ":9001"
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
-      interval: 5s
+      interval: 10s
       timeout: 5s
       retries: 5
- # clean code
-# assert tests
-# inline docs
-# style imports
-# clean logging # clean code
