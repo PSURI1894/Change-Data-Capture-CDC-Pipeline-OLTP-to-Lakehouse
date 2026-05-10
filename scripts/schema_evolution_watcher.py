@@ -22,3 +22,4 @@ def sync_schemas():
 
 if __name__ == "__main__":
     sync_schemas()
+ # clean code
