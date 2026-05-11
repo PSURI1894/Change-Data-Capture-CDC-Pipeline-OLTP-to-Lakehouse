@@ -24,3 +24,4 @@ if __name__ == "__main__":
     sync_schemas()
 
 # handles conversions # clean code
+# assert tests
