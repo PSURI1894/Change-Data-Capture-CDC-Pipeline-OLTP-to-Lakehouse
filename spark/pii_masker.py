@@ -10,3 +10,4 @@ def mask_pii_columns(df, columns_to_mask):
                 sha2(col(column).cast("string"), 256)
             )
     return masked_df
+ # clean code
