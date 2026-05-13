@@ -1,1 +1,1 @@
-# Unity Catalog registration code
+# Unity Catalog registration code # clean code
