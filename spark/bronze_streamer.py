@@ -12,7 +12,7 @@ def main():
         .appName("CDC_Bronze_Raw_Streamer") \
         .config("spark.sql.extensions", "io.delta.sql.DeltaSparkSessionExtension") \
         .config("spark.sql.catalog.spark_catalog", "org.apache.spark.sql.delta.catalog.DeltaCatalog") \
-        .config("spark.sql.shuffle.partitions", "8") \
+        .config("spark.sql.shuffle.partitions", "4") \
         .getOrCreate()
 
     print("Spark Session Initialized. Subscribing to CDC raw topics...")
@@ -50,9 +50,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
-# DLQ support # clean code
-# assert tests
-# inline docs
-# style imports
-# clean logging # clean code
