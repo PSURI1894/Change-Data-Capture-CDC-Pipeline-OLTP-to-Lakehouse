@@ -105,7 +105,7 @@ services:
     ports:
       - "8083:8083"
     environment:
-      CONNECT_BOOTSTRAP_SERVERS: 'kafka:29092'\n      KAFKA_HEAP_OPTS: '-Xms2g -Xmx4g'
+      CONNECT_BOOTSTRAP_SERVERS: 'kafka:29092'
       CONNECT_REST_PORT: 8083
       CONNECT_GROUP_ID: "connect-cluster"
       CONNECT_CONFIG_STORAGE_TOPIC: "connect-configs"
@@ -144,8 +144,5 @@ services:
       interval: 10s
       timeout: 5s
       retries: 5
- # clean code
-# assert tests
-# inline docs
-# style imports
-# clean logging # clean code
+
+# session timeout optimization
