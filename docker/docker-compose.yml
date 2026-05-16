@@ -145,3 +145,4 @@ services:
       timeout: 5s
       retries: 5
  # clean code
+# assert tests
