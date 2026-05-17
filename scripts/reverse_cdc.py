@@ -1,0 +1,1 @@
+# reverse cdc connector config
