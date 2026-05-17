@@ -1,1 +1,1 @@
-# reverse cdc connector config
+# reverse cdc connector config # clean code
