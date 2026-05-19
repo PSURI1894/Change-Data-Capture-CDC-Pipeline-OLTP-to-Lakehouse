@@ -9,3 +9,4 @@ def run_flink_cdc():
 if __name__ == "__main__":
     run_flink_cdc()
  # clean code
+# assert tests
