@@ -1,0 +1,3 @@
+# CDC Pipeline On-Call Runbook
+
+Runbook for managing lags and failures.
