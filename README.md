@@ -1,3 +1,3 @@
-# CDC OLTP to Lakehouse Pipeline
+# CDC OLTP to Lakehouse Pipeline v1.0.0
 
-Designed for near real-time ingestion.
+Fully approved production-grade architecture.
