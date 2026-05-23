@@ -1,3 +1,3 @@
 # CDC OLTP to Lakehouse Pipeline v1.0.0
 
-Fully approved production-grade architecture.
+Fully approved production-grade architecture. # clean code
