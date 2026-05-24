@@ -4,3 +4,4 @@ Fully approved production-grade architecture. # clean code
 # assert tests
 # inline docs
 # style imports
+# clean logging
