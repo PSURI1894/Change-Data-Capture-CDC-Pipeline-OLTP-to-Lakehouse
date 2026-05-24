@@ -117,7 +117,13 @@ Preserves the history of all records, tracking updates by invalidating previous 
 ### 4.1. Out-of-Order CDC Log Resolution
 Under network latency or broker restarts, event packets can land out of order. If an old transaction arrives after a newer transaction has been merged, it could overwrite the correct state. To prevent this, the Silver Merge engine (`silver_merge.py`) applies a window partition over primary keys, ranking rows by database commit timestamp (`source_ts_ms`) and Log Sequence Number (`source_lsn`) to identify and apply only the latest state:
 
-$$\text{Rank Formula: } \text{row\_number() over (PARTITION BY PK ORDER BY } source\_ts\_ms \text{ DESC, } source\_lsn \text{ DESC)}$$
+**Rank Formula:**
+```sql
+row_number() over (
+    PARTITION BY customer_id 
+    ORDER BY source_ts_ms DESC, source_lsn DESC
+)
+```
 
 ```python
 window_spec = Window.partitionBy("customer_id").orderBy(col("source_ts_ms").desc(), col("source_lsn").desc())
@@ -126,7 +132,12 @@ deduped_updates = bronze_df.withColumn("row_num", row_number().over(window_spec)
 
 ### 4.2. Low-Impact Chunked Parallel Initial Snapshotting
 Loading heavy transactional tables (50M+ rows) using default full-table scans can lock source databases, triggering out-of-memory errors. 
-This project features an **Apache Airflow** initial snapshot DAG (`initial_snapshot_dag.py`) that queries table primary key boundaries, segments them into balanced range chunks (e.g., 50,000 ids per chunk), and launches parallel Spark executor threads to read from a read-replica database directly into the Delta Bronze layer without locks:
+This project features an **Apache Airflow** initial snapshot DAG (`initial_snapshot_dag.py`) that queries table primary key boundaries, segments them into balanced range chunks, and launches parallel Spark executor threads to read from a read-replica database directly into the Delta Bronze layer without locks:
+
+**Parallel Range Chunk Formula:**
+```text
+Id Range Chunks = (max_id - min_id) / number_of_partitions
+```
 
 ```python
 df = spark.read.format("jdbc") \
@@ -171,9 +182,12 @@ To ensure 100% data integrity, a daily Airflow reconciliation job (`nightly_reco
 1. Samples random primary key ranges from both the source database and the Silver Delta target.
 2. Concatenates key business attributes and calculates a SHA-256 checksum aggregate:
 
-$$\text{Checksum Aggregate: } \text{SHA256(CONCAT(customer\_id, email, phone))}$$
+**Checksum Verification Formula:**
+```sql
+SHA256(CONCAT(customer_id, email, phone))
+```
 
-3. Comapres row counts and checksum hashes. If any mismatch or drift $> 0.001\%$ is detected, an alert is triggered (simulating PagerDuty/Slack notification integrations).
+3. Compares row counts and checksum hashes. If any mismatch or drift $> 0.001\%$ is detected, an alert is triggered (simulating PagerDuty/Slack notification integrations).
 
 ---
 
